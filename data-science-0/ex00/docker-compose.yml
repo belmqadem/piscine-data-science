@@ -9,6 +9,19 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql
+
+  adminer:
+    image: adminer:latest
+    container_name: adminer_container
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
   
 volumes:
   postgres_data:
+
+networks:
+    default:
+        name: data-science-network
